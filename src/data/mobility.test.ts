@@ -7,12 +7,29 @@ describe("mobility catalog", () => {
   it("defines three distinct sessions with valid routines and clearly marks examples", () => {
     expect(sessions.map(({ id }) => id)).toEqual(["session-1", "session-2", "session-3"]);
     expect(sessions.map(({ provisional }) => provisional)).toEqual([false, true, true]);
-    expect(sessions[0].routines).toEqual(mobilityRoutines);
+    expect(sessions[0].routines.map(({ id }) => id)).toEqual(mobilityRoutines.map(({ id }) => id));
     for (const session of sessions) {
       expect(session.routines.length).toBeGreaterThan(0);
       expect(new Set(session.routines.map(({ id }) => id)).size).toBe(session.routines.length);
-      expect(session.routines.every((routine) => mobilityRoutines.includes(routine))).toBe(true);
+      expect(session.routines.every((routine) => mobilityRoutines.some((original) =>
+        original.id === routine.id &&
+        original.exercises.length === routine.exercises.length &&
+        original.exercises.every((exercise) => routine.exercises.includes(exercise))))).toBe(true);
     }
+  });
+
+  it("starts session 1 hip mobility with supine windshield wipers without changing the provisional session", () => {
+    const session1 = sessions.find(({ id }) => id === "session-1")!;
+    const session3 = sessions.find(({ id }) => id === "session-3")!;
+    const ids = session1.routines.find(({ id }) => id === "hip")!.exercises.map(({ exerciseId }) => exerciseId);
+    expect(ids).toEqual([
+      "mobility_supine_windshield_wipers", "mobility_90_90_hip_switch",
+      "mobility_90_90_forward_lean", "mobility_adductor_rock_back",
+      "mobility_seated_hip_internal_rotation", "mobility_90_90_external_rotation",
+      "mobility_half_kneeling_hip_flexor_stretch",
+    ]);
+    expect(session3.routines.find(({ id }) => id === "hip")!.exercises[5].exerciseId)
+      .toBe("mobility_supine_windshield_wipers");
   });
 
   it("defines 24 complete exercises with concise three-line movement schematics", () => {
