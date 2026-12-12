@@ -20,6 +20,19 @@ describe("mobility sessions", () => {
     }
   });
 
+  it("shows each routine's exercises as a readable list when selecting a session", () => {
+    render(<App />);
+    fireEvent.click(screen.getAllByRole("button", { name: "Entrenar" })[0]);
+    const activation = screen.getByRole("heading", { name: "Activación general" }).closest("article")!;
+    const list = within(activation).getByRole("list", { name: "Ejercicios de Activación general" });
+    expect(within(list).getAllByRole("listitem")).toHaveLength(5);
+    expect(list).toHaveTextContent("Respiración diafragmática");
+    expect(list).toHaveTextContent("Círculos de hombros");
+    fireEvent.click(screen.getByRole("button", { name: /Sesión 3/ }));
+    expect(screen.queryByRole("heading", { name: "Activación general" })).not.toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Ejercicios de Movilidad de cadera" })).toHaveTextContent("90/90 Hip Switch");
+  });
+
   it("opens a provisional session from the weekly plan and restores its history", () => {
     const app = render(<App />);
     fireEvent.click(screen.getAllByRole("button", { name: "Semana" })[0]);

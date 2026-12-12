@@ -111,13 +111,14 @@ export default function App() {
             <button type="button" className="button button-dark" onClick={start}>Empezar sesión</button>
           </section>
           <section className="exercise-preview" aria-label="Rutinas de la sesión">
-            {definition.routines.map((routine) => <article className="exercise-group" key={routine.id}>
-              <div className="exercise-group-heading"><div><h2>{routine.name}</h2><p>{routine.description}</p></div>
+            {definition.routines.map((routine) => <article className="exercise-group routine-preview" key={routine.id}>
+              <div className="routine-preview-heading"><div><h2>{routine.name}</h2><p>{routine.description}</p></div>
                 <span>{routine.exercises.length} ejercicios</span></div>
-              <div className="exercise-preview-list">{routine.exercises.map(({ exerciseId }) =>
-                <div className="exercise-preview-row" key={exerciseId}>
-                  <strong>{mobilityExercises.find((exercise) => exercise.id === exerciseId)?.name ?? exerciseId}</strong>
-                </div>)}</div>
+              <ol className="routine-preview-list" aria-label={`Ejercicios de ${routine.name}`}>{routine.exercises.map(({ exerciseId }, index) =>
+                <li key={exerciseId}>
+                  <span className="routine-preview-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <span>{mobilityExercises.find((exercise) => exercise.id === exerciseId)?.name ?? exerciseId}</span>
+                </li>)}</ol>
             </article>)}
           </section>
         </div>}
