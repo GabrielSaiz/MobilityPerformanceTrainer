@@ -29,10 +29,15 @@ describe("mobility sessions", () => {
     expect(list).toHaveTextContent("Respiración diafragmática");
     expect(list).toHaveTextContent("Círculos de hombros");
     fireEvent.click(screen.getByRole("button", { name: /Sesión 3/ }));
-    expect(screen.queryByRole("heading", { name: "Activación general" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Activación general" })).toBeInTheDocument();
     const deepHipRoutine = screen.getByRole("list", { name: "Ejercicios de Movilidad de cadera en posiciones profundas" });
     expect(deepHipRoutine).toHaveTextContent("Sentadilla profunda con transferencia lateral");
     expect(deepHipRoutine).toHaveTextContent("Child's Pose modificada");
+    fireEvent.click(screen.getByRole("button", { name: /Sesión 4/ }));
+    const bandHipRoutine = screen.getByRole("list", { name: "Ejercicios de Fuerza y control de cadera con banda" });
+    expect(bandHipRoutine).toHaveTextContent("Rotación externa de cadera sentado con banda");
+    expect(bandHipRoutine).toHaveTextContent("Marcha en puente de glúteos");
+    expect(bandHipRoutine).toHaveTextContent("Marcha de psoas con banda");
     fireEvent.click(screen.getByRole("button", { name: /Sesión 2/ }));
     const hipStrengthRoutine = screen.getByRole("list", { name: "Ejercicios de Fuerza y estabilidad de cadera" });
     expect(hipStrengthRoutine).toHaveTextContent("Elevación lateral de pierna tumbado");
@@ -60,7 +65,8 @@ describe("mobility sessions", () => {
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "respiracion" } });
     const card = screen.getByRole("heading", { name: "Respiración diafragmática" }).closest("article")!;
     expect(within(card).getByText(/Sesión 1/)).toHaveTextContent("Sesión 2");
-    expect(within(card).getByText(/Sesión 1/)).not.toHaveTextContent("Sesión 3");
+    expect(within(card).getByText(/Sesión 1/)).toHaveTextContent("Sesión 3");
+    expect(within(card).getByText(/Sesión 1/)).toHaveTextContent("Sesión 4");
   });
 
   it("shows new exercise details and the proposed dose without assigning a session", () => {
