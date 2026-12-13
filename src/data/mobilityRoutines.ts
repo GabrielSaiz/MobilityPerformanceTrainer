@@ -17,6 +17,17 @@ function duration(exerciseId: string, block: string, seconds: number, perSide = 
   };
 }
 
+function repetitionRange(
+  exerciseId: string, block: string, minimumRepetitions: number, maximumRepetitions: number,
+  sets: number, estimatedSeconds: number, perSide = false,
+): MobilityRoutineExercise {
+  return {
+    exerciseId, block, sets,
+    target: { kind: "repetitions", minimumRepetitions, maximumRepetitions, perSide },
+    restSeconds: { minimum: 0, maximum: 0 }, estimatedSeconds,
+  };
+}
+
 export const mobilityRoutines: MobilityRoutine[] = [
   {
     id: "activation", name: "Activación general",
@@ -75,6 +86,36 @@ export const mobilityRoutines: MobilityRoutine[] = [
       repetitions("mobility_rocking_back", "posterior", 8, 50),
       duration("mobility_modified_child_pose", "posterior", 30),
       { ...repetitions("mobility_pigeon_lean", "posterior", 10, 160, true), holdSeconds: 30 },
+    ],
+  },
+];
+
+export const sessionSpecificRoutines: MobilityRoutine[] = [
+  {
+    id: "hip-strength", name: "Fuerza y estabilidad de cadera",
+    description: "Trabajo controlado de glúteos y estabilidad del tronco junto con movilidad de cadera.",
+    blocks: [{ id: "hip-strength", title: "Fuerza y estabilidad de cadera", note: "Controla la pelvis y mantén un recorrido cómodo" }],
+    exercises: [
+      repetitions("side-lying-straight-leg-raise", "hip-strength", 12, 180, true),
+      repetitions("half-kneeling-lateral-adductor-mobility", "hip-strength", 8, 120, true),
+      duration("half-kneeling-hip-flexor-mobility", "hip-strength", 30, true),
+      repetitionRange("glute-bridge", "hip-strength", 12, 15, 2, 150),
+      repetitionRange("dead-bug", "hip-strength", 8, 10, 2, 180, true),
+      duration("mobility_half_kneeling_hip_flexor_stretch", "hip-strength", 30, true),
+      repetitionRange("hamstring-bridge-heels-chair", "hip-strength", 10, 12, 2, 120),
+    ],
+  },
+  {
+    id: "hip-depth", name: "Movilidad de cadera en posiciones profundas",
+    description: "Movimientos de cadera y cadena posterior desde posiciones profundas, sin forzar el recorrido.",
+    blocks: [{ id: "hip-depth", title: "Movilidad de cadera en posiciones profundas", note: "Adapta la profundidad a una posición cómoda" }],
+    exercises: [
+      repetitions("deep-squat-weight-shift", "hip-depth", 8, 120, true),
+      repetitionRange("deep-squat-toe-grab-leg-extension", "hip-depth", 8, 10, 2, 180),
+      repetitions("elephant-walk", "hip-depth", 10, 150, true),
+      repetitions("mobility_rocking_back", "hip-depth", 8, 50),
+      duration("mobility_modified_child_pose", "hip-depth", 30),
+      duration("mobility_half_kneeling_hip_flexor_stretch", "hip-depth", 30, true),
     ],
   },
 ];

@@ -30,7 +30,13 @@ describe("mobility sessions", () => {
     expect(list).toHaveTextContent("Círculos de hombros");
     fireEvent.click(screen.getByRole("button", { name: /Sesión 3/ }));
     expect(screen.queryByRole("heading", { name: "Activación general" })).not.toBeInTheDocument();
-    expect(screen.getByRole("list", { name: "Ejercicios de Movilidad de cadera" })).toHaveTextContent("90/90 Hip Switch");
+    const deepHipRoutine = screen.getByRole("list", { name: "Ejercicios de Movilidad de cadera en posiciones profundas" });
+    expect(deepHipRoutine).toHaveTextContent("Sentadilla profunda con transferencia lateral");
+    expect(deepHipRoutine).toHaveTextContent("Child's Pose modificada");
+    fireEvent.click(screen.getByRole("button", { name: /Sesión 2/ }));
+    const hipStrengthRoutine = screen.getByRole("list", { name: "Ejercicios de Fuerza y estabilidad de cadera" });
+    expect(hipStrengthRoutine).toHaveTextContent("Elevación lateral de pierna tumbado");
+    expect(hipStrengthRoutine).toHaveTextContent("Dead bug");
   });
 
   it("opens a provisional session from the weekly plan and restores its history", () => {
@@ -55,6 +61,19 @@ describe("mobility sessions", () => {
     const card = screen.getByRole("heading", { name: "Respiración diafragmática" }).closest("article")!;
     expect(within(card).getByText(/Sesión 1/)).toHaveTextContent("Sesión 2");
     expect(within(card).getByText(/Sesión 1/)).not.toHaveTextContent("Sesión 3");
+  });
+
+  it("shows new exercise details and the proposed dose without assigning a session", () => {
+    render(<App />);
+    fireEvent.click(screen.getAllByRole("button", { name: "Ejercicios" })[0]);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "happy baby" } });
+    const card = screen.getByRole("heading", { name: /happy baby unilateral/i }).closest("article")!;
+    expect(within(card).getByText("Sesiones:").parentElement).toHaveTextContent("Ninguna");
+    fireEvent.click(within(card).getByText("Técnica y seguridad"));
+    expect(card).toHaveTextContent("20-30 segundos");
+    expect(card).toHaveTextContent("15 segundos");
+    expect(card).toHaveTextContent("Esterilla");
+    expect(card).toHaveTextContent("Glúteos");
   });
 
   it("keeps an active session when opening another session from the weekly plan", () => {

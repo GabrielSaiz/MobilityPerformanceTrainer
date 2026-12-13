@@ -31,6 +31,18 @@ export function ExercisesPage() {
               <p><strong>Posición inicial:</strong> {exercise.mobility.initialPosition}</p>
               <ol>{exercise.instructions.map((text) => <li key={text}>{text}</li>)}</ol>
               <p><strong>Respiración:</strong> {exercise.mobility.breathing}</p>
+              {exercise.mobility.catalogDetails && <>
+                <p><strong>Nombre en inglés:</strong> {exercise.mobility.catalogDetails.englishName}</p>
+                <h3>Propuesta inicial</h3>
+                <p>Orientativa y ajustable según tolerancia y nivel; no es una sesión asignada.</p>
+                <p><strong>Series:</strong> {exercise.mobility.catalogDetails.sets}</p>
+                <p><strong>Repeticiones o duración:</strong> {exercise.mobility.catalogDetails.target}</p>
+                <p><strong>Descanso:</strong> {exercise.mobility.catalogDetails.rest}</p>
+                <p><strong>Músculos implicados:</strong> {exercise.mobility.catalogDetails.muscles}</p>
+                {exercise.mobility.catalogDetails.secondaryMuscles && <p><strong>Músculos secundarios:</strong> {exercise.mobility.catalogDetails.secondaryMuscles}</p>}
+                {exercise.mobility.catalogDetails.note && <p><strong>Nota:</strong> {exercise.mobility.catalogDetails.note}</p>}
+                <p><strong>Secuencia visual:</strong> {exercise.mobility.catalogDetails.visualSequence}</p>
+              </>}
               <h3>Indicaciones técnicas</h3><ul>{exercise.mobility.techniqueTips.map((text) => <li key={text}>{text}</li>)}</ul>
               <h3>Errores habituales</h3><ul>{exercise.mobility.commonMistakes.map((text) => <li key={text}>{text}</li>)}</ul>
               <h3>Precauciones y adaptaciones</h3><ul>{exercise.safetyTips.map((text) => <li key={text}>{text}</li>)}</ul>

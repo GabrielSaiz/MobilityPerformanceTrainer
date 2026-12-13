@@ -25,6 +25,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function routinesForStoredSession(definitionId: string) {
+  const definition = sessions.find((session) => session.id === definitionId);
+  if (!definition) return [];
+  if (definitionId !== "session-3") return definition.routines;
+  const retiredRoutines = mobilityRoutines.filter(({ id }) => ["hip", "lumbar", "posterior"].includes(id));
+  return [...definition.routines, ...retiredRoutines];
+}
+
 function isActiveSession(value: unknown): value is ActiveSession {
   if (!isRecord(value) || typeof value.id !== "string" ||
       value.id.trim().length === 0 ||
@@ -32,15 +40,20 @@ function isActiveSession(value: unknown): value is ActiveSession {
       !Number.isFinite(value.startedAt) || !isRecord(value.progress)) return false;
   const { routineId, runs, completedSets } = value.progress;
   const definition = sessions.find((session) => session.id === value.definitionId);
+  const allowedRoutines = routinesForStoredSession(value.definitionId);
+  const expectedSetCounts = new Map(allowedRoutines.flatMap(({ exercises }) =>
+    exercises.map(({ exerciseId, sets }) => [exerciseId, sets] as const)));
   return definition !== undefined && typeof routineId === "string" &&
-    definition.routines.some((routine) => routine.id === routineId) &&
+    allowedRoutines.some((routine) => routine.id === routineId) &&
     isRecord(runs) && isRecord(completedSets) &&
-    Object.entries(runs).every(([id, run]) => definition.routines.some((routine) => routine.id === id) && isRecord(run) &&
+    Object.entries(runs).every(([id, run]) => allowedRoutines.some((routine) => routine.id === id) && isRecord(run) &&
       typeof run.startedAt === "number" && Number.isFinite(run.startedAt) &&
       (run.finishedAt === null || (typeof run.finishedAt === "number" && Number.isFinite(run.finishedAt) && run.finishedAt >= run.startedAt))) &&
-    Object.entries(completedSets).every(([id, sets]) =>
-      mobilityRoutines.some((routine) => routine.exercises.some((exercise) => exercise.exerciseId === id && Array.isArray(sets) && sets.length === exercise.sets)) &&
-      Array.isArray(sets) && sets.every((set) => typeof set === "boolean"));
+    Object.entries(completedSets).every(([id, sets]) => {
+      const expectedSetCount = expectedSetCounts.get(id);
+      return expectedSetCount !== undefined && Array.isArray(sets) && sets.length === expectedSetCount &&
+        sets.every((set) => typeof set === "boolean");
+    });
 }
 
 export function isFinishedSession(value: unknown): value is FinishedSession {
@@ -63,7 +76,22 @@ export function loadState(): AppState {
   if (!isAppState(value)) {
     throw new Error("Los datos guardados tienen un formato o versión no compatible.");
   }
-  return value;
+  if (!value.active) return value;
+  const currentRoutines = sessions.find((session) => session.id === value.active!.definitionId)?.routines ?? [];
+  if (currentRoutines.some(({ id }) => id === value.active!.progress.routineId)) return value;
+
+  const { routineId, runs } = value.active.progress;
+  const activeRun = runs[routineId];
+  const migratedRuns = activeRun?.finishedAt === null
+    ? { ...runs, [routineId]: { ...activeRun, finishedAt: Math.max(Date.now(), activeRun.startedAt) } }
+    : runs;
+  return {
+    ...value,
+    active: {
+      ...value.active,
+      progress: { ...value.active.progress, routineId: currentRoutines[0].id, runs: migratedRuns },
+    },
+  };
 }
 
 export function saveState(state: AppState): void {

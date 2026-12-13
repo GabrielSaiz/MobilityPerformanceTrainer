@@ -1,4 +1,4 @@
-import { mobilityRoutines } from "./mobilityRoutines";
+import { mobilityRoutines, sessionSpecificRoutines } from "./mobilityRoutines";
 import type { MobilityRoutine } from "../types/mobility";
 
 export interface SessionDefinition {
@@ -21,10 +21,12 @@ const session1Routines = mobilityRoutines.map((routine) => {
   };
 });
 
+const sharedRoutines = mobilityRoutines.filter(({ id }) => id === "activation" || id === "thoracic");
+
 export const sessions: SessionDefinition[] = [
   { id: "session-1", name: "Sesión 1", description: "Una sesión completa de movilidad general.", provisional: false, routines: session1Routines },
-  { id: "session-2", name: "Sesión 2", description: "Ejemplo provisional con activación y movilidad torácica.", provisional: true,
-    routines: mobilityRoutines.filter(({ id }) => id === "activation" || id === "thoracic") },
-  { id: "session-3", name: "Sesión 3", description: "Ejemplo provisional con movilidad de cadera, lumbar y cadena posterior.", provisional: true,
-    routines: mobilityRoutines.filter(({ id }) => id === "hip" || id === "lumbar" || id === "posterior") },
+  { id: "session-2", name: "Sesión 2", description: "Ejemplo provisional con activación, movilidad torácica y fuerza y estabilidad de cadera.", provisional: true,
+    routines: [...sharedRoutines, ...sessionSpecificRoutines.filter(({ id }) => id === "hip-strength")] },
+  { id: "session-3", name: "Sesión 3", description: "Ejemplo provisional con activación, movilidad torácica y movilidad de cadera en posiciones profundas.", provisional: true,
+    routines: [...sharedRoutines, ...sessionSpecificRoutines.filter(({ id }) => id === "hip-depth")] },
 ];

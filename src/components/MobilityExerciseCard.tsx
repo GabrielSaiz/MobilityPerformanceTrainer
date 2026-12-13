@@ -2,6 +2,26 @@ import { Check, Circle, Clock3 } from "lucide-react";
 import { CountdownPanel, type CountdownController } from "./RestTimer";
 import type { MobilityExercise, MobilityRoutineExercise } from "../types/mobility";
 
+export function formatMobilityDose(item: MobilityRoutineExercise): string {
+  const { target } = item;
+  if (target.note) return target.note;
+  if (target.kind === "duration") {
+    if (target.durationSeconds === undefined) throw new Error("A duration target must define its seconds.");
+    return `${target.durationSeconds} segundos${target.perSide ? " por lado" : " en total"}`;
+  }
+  if (target.kind === "instruction") return "Sigue las instrucciones";
+
+  let repetitions: string;
+  if (target.repetitions !== undefined) repetitions = `${target.repetitions}`;
+  else if (target.minimumRepetitions !== undefined && target.maximumRepetitions !== undefined) {
+    repetitions = `${target.minimumRepetitions}-${target.maximumRepetitions}`;
+  } else if (target.minimumRepetitions !== undefined) repetitions = `al menos ${target.minimumRepetitions}`;
+  else if (target.maximumRepetitions !== undefined) repetitions = `hasta ${target.maximumRepetitions}`;
+  else throw new Error("A repetition target must define a count or range.");
+
+  return `${repetitions} repeticiones${target.perSide ? " por lado" : ""}`;
+}
+
 export function MobilityExerciseCard({ exercise, item, completedSets, started, finished, timer, onToggleSet }: {
   exercise: MobilityExercise;
   item: MobilityRoutineExercise;
@@ -15,9 +35,7 @@ export function MobilityExerciseCard({ exercise, item, completedSets, started, f
   const { target } = item;
   const seconds = target.kind === "duration" ? target.durationSeconds : item.holdSeconds;
   const isComplete = completedSets.filter(Boolean).length === item.sets;
-  const dose = target.note ?? (target.kind === "duration"
-    ? `${target.durationSeconds} segundos${target.perSide ? " por lado" : " en total"}`
-    : `${target.repetitions} repeticiones${target.perSide ? " por lado" : ""}`);
+  const dose = formatMobilityDose(item);
 
   return (
     <article className={`runner-exercise mobility-exercise${isComplete ? " exercise-done" : ""}`}>

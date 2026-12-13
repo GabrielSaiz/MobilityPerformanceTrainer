@@ -1,6 +1,7 @@
 import { useState, type SetStateAction } from "react";
 import { Check, Clock3 } from "lucide-react";
 import { mobilityExercises } from "./data/mobilityExercises";
+import { mobilityRoutines } from "./data/mobilityRoutines";
 import { sessions } from "./data/sessions";
 import { MobilityPage } from "./pages/MobilityPage";
 import { DashboardPage } from "./pages/DashboardPage";
@@ -106,7 +107,7 @@ export default function App() {
             <h1>{definition.name}</h1><p className="page-subtitle">{definition.description}</p></div></div>
           <section className="workout-intro card-surface">
             <h2>Así será la sesión</h2>
-            {definition.provisional && <p role="status"><strong>Sesión provisional:</strong> utiliza rutinas existentes solo para explorar el diseño.</p>}
+            {definition.provisional && <p role="status"><strong>Sesión provisional:</strong> esta propuesta puede cambiar antes de su versión definitiva.</p>}
             <p>Inicia las rutinas que quieras y finaliza la sesión cuando hayas terminado.</p>
             <button type="button" className="button button-dark" onClick={start}>Empezar sesión</button>
           </section>
@@ -126,7 +127,7 @@ export default function App() {
           {selectedId !== active.definitionId && <p className="inline-notice" role="status">
             Tienes {definition.name} en curso. Finalízala antes de empezar otra sesión.
           </p>}
-          {definition.provisional && <p className="inline-notice" role="status">Sesión provisional: utiliza rutinas existentes para explorar el diseño.</p>}
+          {definition.provisional && <p className="inline-notice" role="status">Sesión provisional: esta propuesta puede cambiar antes de su versión definitiva.</p>}
           <SessionElapsed startedAt={active.startedAt} />
           <div className="mobility-session-actions">
             <button className="button" onClick={() => setPage("home")}>Volver</button>
@@ -164,7 +165,8 @@ export default function App() {
                     <span><Check size={15} aria-hidden="true" /> {count} {count === 1 ? "serie" : "series"}</span></div>
                   <ul>{Object.entries(item.progress.runs).map(([id, run]) => {
                     if (!run) return null;
-                    const routine = session?.routines.find((entry) => entry.id === id);
+                    const routine = session?.routines.find((entry) => entry.id === id) ??
+                      mobilityRoutines.find((entry) => entry.id === id);
                     return <li key={id}>{routine?.name ?? id} · {formatDuration(Math.max(0, Math.floor(((run.finishedAt ?? item.finishedAt) - run.startedAt) / 1000)))}
                       <ul>{routine?.exercises.filter((exercise) => item.progress.completedSets[exercise.exerciseId]?.some(Boolean)).map((exercise) =>
                         <li key={exercise.exerciseId}>{mobilityExercises.find((entry) => entry.id === exercise.exerciseId)?.name ?? exercise.exerciseId}

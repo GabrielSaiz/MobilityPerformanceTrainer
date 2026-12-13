@@ -1,4 +1,5 @@
 import type { MobilityExercise } from "../types/mobility";
+import { newMobilityExercises } from "./newMobilityExercises";
 
 const stretchSafety = "Es normal notar una tensión muscular tolerable. Reduce el recorrido o detente si aparece dolor articular, punzante, hormigueo o dolor que se irradia.";
 const kneelingSafety = "Usa una toalla doblada bajo las rodillas; si el apoyo sigue siendo incómodo, no hagas esta variante.";
@@ -392,4 +393,5 @@ export const mobilityExercises: MobilityExercise[] = [
       techniqueTips: ["La rodilla se flexiona antes del cruce; el tronco superior permanece apoyado hasta donde resulte cómodo."], tags: ["lumbar", "prone leg crossover", "boca abajo"],
     },
   },
+  ...newMobilityExercises,
 ];

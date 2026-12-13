@@ -21,7 +21,7 @@ La **Sesión 1** contiene las cinco rutinas existentes: activación general, mov
 
 Las pestañas Inicio, Semana, Entrenar, Ejercicios e Historial permiten consultar el resumen, elegir una sesión cualquier día, revisar sus rutinas y buscar ejercicios por nombre, zona o material. Cada ficha indica las sesiones que incluyen el ejercicio.
 
-Las **Sesiones 2 y 3 son ejemplos provisionales**, no programas de entrenamiento definidos: reutilizan rutinas de la Sesión 1 para probar el diseño. Se pueden ejecutar y guardar, y sus registros se identifican como provisionales. El resumen semanal cuenta las sesiones guardadas, incluidas las parciales; no presupone que se hayan completado todas sus rutinas.
+Todas las sesiones incluyen las rutinas de activación general y movilidad torácica y escapular. Las **Sesiones 2 y 3 son ejemplos provisionales**, no programas de entrenamiento definidos: la Sesión 2 añade **Fuerza y estabilidad de cadera**, y la Sesión 3 añade **Movilidad de cadera en posiciones profundas** en lugar de las antiguas rutinas de cadera, lumbar y cadena posterior. Se pueden ejecutar y guardar, y sus registros se identifican como provisionales. El resumen semanal cuenta las sesiones guardadas, incluidas las parciales; no presupone que se hayan completado todas sus rutinas.
 
 Empieza una sesión y, dentro de ella, inicia las rutinas que quieras. Se muestra el tiempo transcurrido de la sesión completa y el de cada rutina. Cada rutina conserva sus marcas y su cronómetro hasta finalizarla o reiniciarla. El tiempo sigue contando al navegar, recargar o dejar la página en segundo plano. Los ejercicios por tiempo añaden 5 segundos de preparación y emiten un pitido al empezar y otro al terminar; la cuenta atrás se cancela al salir de la rutina.
 
