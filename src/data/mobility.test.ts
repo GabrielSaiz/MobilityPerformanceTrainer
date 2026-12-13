@@ -6,14 +6,15 @@ import { sessions } from "./sessions";
 const allRoutines = [...mobilityRoutines, ...sessionSpecificRoutines];
 
 describe("mobility catalog", () => {
-  it("defines three distinct sessions with valid routines and clearly marks examples", () => {
-    expect(sessions.map(({ id }) => id)).toEqual(["session-1", "session-2", "session-3"]);
-    expect(sessions.map(({ provisional }) => provisional)).toEqual([false, true, true]);
+  it("defines four distinct sessions with valid routines and clearly marks examples", () => {
+    expect(sessions.map(({ id }) => id)).toEqual(["session-1", "session-2", "session-3", "session-4"]);
+    expect(sessions.map(({ provisional }) => provisional)).toEqual([false, true, true, true]);
     expect(sessions[0].routines.map(({ id }) => id)).toEqual(mobilityRoutines.map(({ id }) => id));
     expect(sessions.map(({ routines }) => routines.map(({ id }) => id))).toEqual([
       ["activation", "thoracic", "hip", "lumbar", "posterior"],
       ["activation", "thoracic", "hip-strength"],
       ["activation", "thoracic", "hip-depth"],
+      ["activation", "thoracic", "hip-band-control"],
     ]);
     for (const session of sessions) {
       expect(session.routines.length).toBeGreaterThan(0);
@@ -39,6 +40,7 @@ describe("mobility catalog", () => {
     const session1 = sessions.find(({ id }) => id === "session-1")!;
     const session2 = sessions.find(({ id }) => id === "session-2")!;
     const session3 = sessions.find(({ id }) => id === "session-3")!;
+    const session4 = sessions.find(({ id }) => id === "session-4")!;
     const ids = session1.routines.find(({ id }) => id === "hip")!.exercises.map(({ exerciseId }) => exerciseId);
     expect(ids).toEqual([
       "mobility_supine_windshield_wipers", "mobility_90_90_hip_switch",
@@ -50,6 +52,8 @@ describe("mobility catalog", () => {
       .toBe("Fuerza y estabilidad de cadera");
     expect(session3.routines.find(({ id }) => id === "hip-depth")?.name)
       .toBe("Movilidad de cadera en posiciones profundas");
+    expect(session4.routines.find(({ id }) => id === "hip-band-control")?.name)
+      .toBe("Fuerza y control de cadera con banda");
     expect(session3.routines.some(({ id }) => ["hip", "lumbar", "posterior"].includes(id))).toBe(false);
     expect(session2.routines.find(({ id }) => id === "hip-strength")?.exercises.map(({ exerciseId }) => exerciseId))
       .toEqual([
@@ -62,6 +66,13 @@ describe("mobility catalog", () => {
         "deep-squat-weight-shift", "deep-squat-toe-grab-leg-extension", "elephant-walk",
         "mobility_rocking_back", "mobility_modified_child_pose",
         "mobility_half_kneeling_hip_flexor_stretch",
+      ]);
+    expect(session4.routines.find(({ id }) => id === "hip-band-control")?.exercises.map(({ exerciseId }) => exerciseId))
+      .toEqual([
+        "seated-hip-external-rotation-band", "seated-banded-hip-flexion",
+        "seated-banded-hip-abduction", "seated-banded-hip-internal-rotation",
+        "seated-banded-hip-external-rotation", "standing-banded-hip-circles",
+        "glute-bridge-march", "banded-psoas-march",
       ]);
   });
 
@@ -86,7 +97,7 @@ describe("mobility catalog", () => {
     }
   });
 
-  it("includes each new catalog exercise and assigns only the nine requested movements", () => {
+  it("includes each new catalog exercise and assigns only the requested movements", () => {
     const ids = [
       "seated-hip-external-rotation-band", "side-lying-straight-leg-raise",
       "seated-banded-hip-flexion", "seated-banded-hip-abduction",
@@ -103,6 +114,10 @@ describe("mobility catalog", () => {
       "half-kneeling-hip-flexor-mobility", "glute-bridge", "dead-bug",
       "hamstring-bridge-heels-chair", "deep-squat-weight-shift",
       "deep-squat-toe-grab-leg-extension", "elephant-walk",
+      "seated-hip-external-rotation-band", "seated-banded-hip-flexion",
+      "seated-banded-hip-abduction", "seated-banded-hip-internal-rotation",
+      "seated-banded-hip-external-rotation", "standing-banded-hip-circles",
+      "glute-bridge-march", "banded-psoas-march",
     ]);
     for (const id of ids) {
       const exercise = mobilityExercises.find((entry) => entry.id === id);
@@ -141,6 +156,35 @@ describe("mobility catalog", () => {
       .toMatchObject({ sets: 2, target: { kind: "repetitions", repetitions: 10, perSide: true } });
   });
 
+  it("uses catalog doses for the session 4 band and stability routine", () => {
+    const session4Hip = sessions[3].routines.find(({ id }) => id === "hip-band-control")!;
+    expect(session4Hip.exercises).toHaveLength(8);
+    expect(session4Hip.exercises[0]).toMatchObject({
+      sets: 2, target: { kind: "repetitions", minimumRepetitions: 12, maximumRepetitions: 15 },
+    });
+    expect(session4Hip.exercises[1]).toMatchObject({
+      sets: 2, target: { kind: "repetitions", minimumRepetitions: 10, maximumRepetitions: 12, perSide: true },
+    });
+    expect(session4Hip.exercises[2]).toMatchObject({
+      sets: 2, target: { kind: "repetitions", repetitions: 15 },
+    });
+    expect(session4Hip.exercises[3]).toMatchObject({
+      sets: 2, target: { kind: "repetitions", minimumRepetitions: 10, maximumRepetitions: 12, perSide: true },
+    });
+    expect(session4Hip.exercises[4]).toMatchObject({
+      sets: 2, target: { kind: "repetitions", minimumRepetitions: 10, maximumRepetitions: 12, perSide: true },
+    });
+    expect(session4Hip.exercises[5]).toMatchObject({
+      sets: 2, target: { kind: "repetitions", repetitions: 5, perSide: true, note: "5 círculos en cada sentido" },
+    });
+    expect(session4Hip.exercises[6]).toMatchObject({
+      sets: 2, target: { kind: "repetitions", minimumRepetitions: 8, maximumRepetitions: 10, perSide: true },
+    });
+    expect(session4Hip.exercises[7]).toMatchObject({
+      sets: 2, target: { kind: "repetitions", minimumRepetitions: 10, maximumRepetitions: 12, perSide: true },
+    });
+  });
+
   it("offers five independent routines without a combined general routine", () => {
     expect(mobilityRoutines.map(({ id }) => id)).toEqual(["activation", "thoracic", "hip", "lumbar", "posterior"]);
     expect(mobilityRoutines.map(({ exercises }) => exercises.length)).toEqual([5, 3, 7, 4, 5]);
@@ -149,7 +193,7 @@ describe("mobility catalog", () => {
     expect(mobilityRoutines.every(({ blocks }) => blocks.length === 1)).toBe(true);
     expect(mobilityRoutines.find(({ id }) => id === "lumbar")!.exercises.reduce((total, item) => total + item.estimatedSeconds, 0)).toBe(360);
     const ids = allRoutines.flatMap(({ exercises }) => exercises.map(({ exerciseId }) => exerciseId));
-    expect(new Set(ids).size).toBe(33);
+    expect(new Set(ids).size).toBe(41);
     for (const routine of allRoutines) {
       for (const item of routine.exercises) {
         expect(mobilityExercises.some(({ id }) => id === item.exerciseId)).toBe(true);

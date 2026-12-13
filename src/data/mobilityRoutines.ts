@@ -118,4 +118,22 @@ export const sessionSpecificRoutines: MobilityRoutine[] = [
       duration("mobility_half_kneeling_hip_flexor_stretch", "hip-depth", 30, true),
     ],
   },
+  {
+    id: "hip-band-control", name: "Fuerza y control de cadera con banda",
+    description: "Activación y control de cadera con bandas, complementados con estabilidad de pelvis.",
+    blocks: [{ id: "hip-band-control", title: "Fuerza y control de cadera con banda", note: "Mantén la pelvis estable y usa una resistencia controlable" }],
+    exercises: [
+      repetitionRange("seated-hip-external-rotation-band", "hip-band-control", 12, 15, 2, 120),
+      repetitionRange("seated-banded-hip-flexion", "hip-band-control", 10, 12, 2, 120, true),
+      { ...repetitions("seated-banded-hip-abduction", "hip-band-control", 15, 120), sets: 2 },
+      repetitionRange("seated-banded-hip-internal-rotation", "hip-band-control", 10, 12, 2, 120, true),
+      repetitionRange("seated-banded-hip-external-rotation", "hip-band-control", 10, 12, 2, 120, true),
+      {
+        ...repetitions("standing-banded-hip-circles", "hip-band-control", 5, 120, true),
+        target: { kind: "repetitions", repetitions: 5, perSide: true, note: "5 círculos en cada sentido" },
+      },
+      repetitionRange("glute-bridge-march", "hip-band-control", 8, 10, 2, 150, true),
+      repetitionRange("banded-psoas-march", "hip-band-control", 10, 12, 2, 150, true),
+    ],
+  },
 ];

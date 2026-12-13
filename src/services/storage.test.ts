@@ -19,6 +19,7 @@ describe("session progress persistence", () => {
   it.each([
     ["session-2", "hip-strength", "side-lying-straight-leg-raise", [true, false]],
     ["session-3", "hip-depth", "deep-squat-weight-shift", [true, false]],
+    ["session-4", "hip-band-control", "seated-hip-external-rotation-band", [true, false]],
   ] as const)("round-trips progress for %s routine %s", (definitionId, routineId, exerciseId, sets) => {
     const state: AppState = {
       version: 1,

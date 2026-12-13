@@ -29,4 +29,6 @@ export const sessions: SessionDefinition[] = [
     routines: [...sharedRoutines, ...sessionSpecificRoutines.filter(({ id }) => id === "hip-strength")] },
   { id: "session-3", name: "Sesión 3", description: "Ejemplo provisional con activación, movilidad torácica y movilidad de cadera en posiciones profundas.", provisional: true,
     routines: [...sharedRoutines, ...sessionSpecificRoutines.filter(({ id }) => id === "hip-depth")] },
+  { id: "session-4", name: "Sesión 4", description: "Ejemplo provisional con activación, movilidad torácica y fuerza y control de cadera con banda.", provisional: true,
+    routines: [...sharedRoutines, ...sessionSpecificRoutines.filter(({ id }) => id === "hip-band-control")] },
 ];

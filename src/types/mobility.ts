@@ -1,6 +1,6 @@
 import type { Exercise, WorkoutBlock, WorkoutExercise } from "./training";
 
-export type MobilityRoutineId = "activation" | "thoracic" | "hip" | "posterior" | "lumbar" | "hip-strength" | "hip-depth";
+export type MobilityRoutineId = "activation" | "thoracic" | "hip" | "posterior" | "lumbar" | "hip-strength" | "hip-depth" | "hip-band-control";
 export type MobilityKind = "Movilidad dinámica" | "Estiramiento estático" | "Activación muscular" | "Control y estabilización";
 
 export interface MobilityExercise extends Exercise {
