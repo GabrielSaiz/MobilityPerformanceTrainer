@@ -49,6 +49,13 @@ export default function App() {
     <h1>Sesión desconocida</h1><p>No se han modificado los datos guardados.</p>
   </main>;
 
+  const equipment = [...new Set(definition.routines.flatMap((routine) =>
+    routine.exercises.flatMap(({ exerciseId }) => {
+      const exercise = mobilityExercises.find(({ id }) => id === exerciseId);
+      if (!exercise) throw new Error(`Unknown exercise: ${exerciseId}`);
+      return exercise.equipment;
+    })))];
+
   function updateProgress(update: SetStateAction<MobilitySession>) {
     if (!active) return;
     const progress = typeof update === "function" ? update(active.progress) : update;
@@ -100,15 +107,18 @@ export default function App() {
             <div className="workout-picker-options">{sessions.map((session) =>
               <button type="button" key={session.id} className={`workout-picker-option${selectedId === session.id ? " is-selected" : ""}`}
                 aria-pressed={selectedId === session.id} onClick={() => setSelectedId(session.id)}>
-                <strong>{session.name}</strong><span>{session.provisional ? "Provisional · " : ""}{session.routines.length} rutinas</span>
+                <strong>{session.name}</strong><span>{session.routines.length} rutinas</span>
               </button>)}</div>
           </section>
           <div className="page-heading"><div><p className="eyebrow">TU SESIÓN DE MOVILIDAD</p>
             <h1>{definition.name}</h1><p className="page-subtitle">{definition.description}</p></div></div>
           <section className="workout-intro card-surface">
             <h2>Así será la sesión</h2>
-            {definition.provisional && <p role="status"><strong>Sesión provisional:</strong> esta propuesta puede cambiar antes de su versión definitiva.</p>}
             <p>Inicia las rutinas que quieras y finaliza la sesión cuando hayas terminado.</p>
+            <p><strong>Material necesario</strong></p>
+            {equipment.length > 0
+              ? <ul aria-label="Material necesario">{equipment.map((item) => <li key={item}>{item}</li>)}</ul>
+              : <p>Sin material</p>}
             <button type="button" className="button button-dark" onClick={start}>Empezar sesión</button>
           </section>
           <section className="exercise-preview" aria-label="Rutinas de la sesión">
@@ -127,7 +137,6 @@ export default function App() {
           {selectedId !== active.definitionId && <p className="inline-notice" role="status">
             Tienes {definition.name} en curso. Finalízala antes de empezar otra sesión.
           </p>}
-          {definition.provisional && <p className="inline-notice" role="status">Sesión provisional: esta propuesta puede cambiar antes de su versión definitiva.</p>}
           <SessionElapsed startedAt={active.startedAt} />
           <div className="mobility-session-actions">
             <button className="button" onClick={() => setPage("home")}>Volver</button>
@@ -160,7 +169,6 @@ export default function App() {
                       <h2>{session?.name ?? item.definitionId}</h2>
                     </div>
                   </div>
-                  {session?.provisional && <p>Sesión provisional</p>}
                   <div className="history-metrics"><span><Clock3 size={15} aria-hidden="true" /> {formatDuration(Math.max(0, Math.floor((item.finishedAt - item.startedAt) / 1000)))}</span>
                     <span><Check size={15} aria-hidden="true" /> {count} {count === 1 ? "serie" : "series"}</span></div>
                   <ul>{Object.entries(item.progress.runs).map(([id, run]) => {

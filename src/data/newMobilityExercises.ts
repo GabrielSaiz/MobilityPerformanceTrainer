@@ -98,7 +98,8 @@ export const newMobilityExercises: MobilityExercise[] = [
     "description": "Elevar una rodilla hacia arriba, flexionando la cadera contra la resistencia de la banda.",
     "capacity": "Flexores de cadera",
     "equipment": [
-      "Silla estable y banda elástica"
+      "Silla estable",
+      "Banda elástica"
     ],
     "instructions": [
       "Elevar una rodilla hacia arriba, flexionando la cadera contra la resistencia de la banda. Mantener el tronco estable y evitar inclinarse hacia atrás. Bajar lentamente y alternar las piernas."
@@ -145,7 +146,8 @@ export const newMobilityExercises: MobilityExercise[] = [
     "description": "Separar ambas rodillas lateralmente contra la resistencia de la banda.",
     "capacity": "Cadera y glúteos",
     "equipment": [
-      "Silla y minibanda"
+      "Silla estable",
+      "Minibanda elástica"
     ],
     "instructions": [
       "Separar ambas rodillas lateralmente contra la resistencia de la banda. Mantener los pies apoyados y la pelvis estable. Regresar lentamente sin perder la tensión de la banda."
@@ -192,7 +194,9 @@ export const newMobilityExercises: MobilityExercise[] = [
     "description": "Manteniendo la rodilla relativamente estable, desplazar el pie hacia fuera, haciendo que la pierna rote internamente desde la cadera.",
     "capacity": "Rotadores internos de cadera",
     "equipment": [
-      "Silla y banda elástica anclada"
+      "Silla estable",
+      "Banda elástica",
+      "Anclaje seguro"
     ],
     "instructions": [
       "Manteniendo la rodilla relativamente estable, desplazar el pie hacia fuera, haciendo que la pierna rote internamente desde la cadera. Regresar lentamente contra la resistencia. Trabajar una pierna cada vez."
@@ -239,7 +243,9 @@ export const newMobilityExercises: MobilityExercise[] = [
     "description": "Manteniendo la rodilla estable, desplazar el pie hacia dentro, haciendo que la cadera rote externamente.",
     "capacity": "Rotadores externos de cadera",
     "equipment": [
-      "Silla y banda elástica anclada"
+      "Silla estable",
+      "Banda elástica",
+      "Anclaje seguro"
     ],
     "instructions": [
       "Manteniendo la rodilla estable, desplazar el pie hacia dentro, haciendo que la cadera rote externamente. Regresar lentamente a la posición inicial. Trabajar una pierna cada vez."
@@ -287,7 +293,8 @@ export const newMobilityExercises: MobilityExercise[] = [
     "description": "Elevar ligeramente la pierna libre y dibujar círculos controlados en el aire desde la articulación de la cadera.",
     "capacity": "Cadera y glúteos",
     "equipment": [
-      "Banda elástica y apoyo opcional"
+      "Banda elástica",
+      "Apoyo opcional"
     ],
     "instructions": [
       "Elevar ligeramente la pierna libre y dibujar círculos controlados en el aire desde la articulación de la cadera. Realizar círculos en ambos sentidos, manteniendo estable la pelvis y evitando compensaciones del tronco."
@@ -739,7 +746,8 @@ export const newMobilityExercises: MobilityExercise[] = [
     "description": "Elevar una rodilla hacia delante y arriba, flexionando la cadera contra la resistencia de la banda.",
     "capacity": "Flexores de cadera",
     "equipment": [
-      "Banda elástica y anclaje seguro"
+      "Banda elástica",
+      "Anclaje seguro"
     ],
     "instructions": [
       "Elevar una rodilla hacia delante y arriba, flexionando la cadera contra la resistencia de la banda. Mantener brevemente y bajar de forma controlada. Alternar las piernas sin inclinar el tronco ni arquear la zona lumbar."
@@ -878,7 +886,8 @@ export const newMobilityExercises: MobilityExercise[] = [
     "description": "Presionar los talones contra la superficie de la silla y elevar la pelvis de forma controlada.",
     "capacity": "Isquiotibiales y glúteos",
     "equipment": [
-      "Silla estable y esterilla"
+      "Silla estable",
+      "Esterilla"
     ],
     "instructions": [
       "Presionar los talones contra la superficie de la silla y elevar la pelvis de forma controlada. Mantener la contracción de glúteos e isquiotibiales sin arquear la espalda. Descender lentamente."

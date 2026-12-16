@@ -28,7 +28,6 @@ export function DashboardPage({ active, history, onOpen, onNavigate }: {
       <div className="hero-copy">
         <span className="hero-kicker">{active ? "SESIÓN EN CURSO" : "TU PRÓXIMA SESIÓN"}</span>
         <h2 id="next-session-title">{session.name}</h2><p>{session.description}</p>
-        {session.provisional && <p>Sesión provisional</p>}
         <div className="hero-meta"><span><Clock3 size={15} aria-hidden="true" /> {session.routines.length} rutinas</span></div>
         <button className="button button-lime" type="button" onClick={() => onOpen(session.id)}>
           {active ? "Continuar sesión" : "Ver sesión"} <ArrowRight size={17} aria-hidden="true" />
@@ -46,7 +45,7 @@ export function DashboardPage({ active, history, onOpen, onNavigate }: {
     <section className="week-preview"><div className="section-heading"><div><p className="eyebrow">PLAN SEMANAL</p>
       <h2>Elige tu ritmo</h2></div><button className="text-button" type="button" onClick={() => onNavigate("plan")}>
         Ver semana <ArrowRight size={14} aria-hidden="true" /></button></div>
-      <p>Puedes elegir cualquiera de las tres sesiones el día que prefieras.</p>
+      <p>Puedes elegir cualquiera de las sesiones el día que prefieras.</p>
     </section>
   </div>;
 }

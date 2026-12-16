@@ -24,7 +24,7 @@ export function ExercisesPage() {
           return <article className="exercise-catalog-card card-surface" key={exercise.id}>
             <p className="eyebrow">{exercise.mobility.kind} · {exercise.mobility.bodyArea}</p><h2>{exercise.name}</h2>
             <p className="exercise-catalog-description">{exercise.description}</p>
-            <p><strong>Sesiones:</strong> {included.map((session) => `${session.name}${session.provisional ? " (provisional)" : ""}`).join(", ") || "Ninguna"}</p>
+            <p><strong>Sesiones:</strong> {included.map((session) => session.name).join(", ") || "Ninguna"}</p>
             <p className="exercise-catalog-equipment"><strong>Material:</strong> {exercise.equipment.join(", ") || "Sin material"}</p>
             <details className="exercise-catalog-technique"><summary>Técnica y seguridad</summary>
               <p><strong>Objetivo:</strong> {exercise.mobility.objective}</p>

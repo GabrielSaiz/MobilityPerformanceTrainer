@@ -6,9 +6,8 @@ import { sessions } from "./sessions";
 const allRoutines = [...mobilityRoutines, ...sessionSpecificRoutines];
 
 describe("mobility catalog", () => {
-  it("defines four distinct sessions with valid routines and clearly marks examples", () => {
+  it("defines four distinct sessions with valid routines", () => {
     expect(sessions.map(({ id }) => id)).toEqual(["session-1", "session-2", "session-3", "session-4"]);
-    expect(sessions.map(({ provisional }) => provisional)).toEqual([false, true, true, true]);
     expect(sessions[0].routines.map(({ id }) => id)).toEqual(mobilityRoutines.map(({ id }) => id));
     expect(sessions.map(({ routines }) => routines.map(({ id }) => id))).toEqual([
       ["activation", "thoracic", "hip", "lumbar", "posterior"],
@@ -36,7 +35,7 @@ describe("mobility catalog", () => {
     }
   });
 
-  it("preserves session 1 hip order and assigns distinct hip routines to the provisional sessions", () => {
+  it("preserves session 1 hip order and assigns distinct hip routines to the other sessions", () => {
     const session1 = sessions.find(({ id }) => id === "session-1")!;
     const session2 = sessions.find(({ id }) => id === "session-2")!;
     const session3 = sessions.find(({ id }) => id === "session-3")!;

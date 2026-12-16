@@ -23,7 +23,7 @@ export function PlanPage({ active, history, onOpen }: {
           <div className="calendar-date"><span>SESIÓN</span><strong>{String(index + 1).padStart(2, "0")}</strong></div>
           <div className="calendar-item-main"><div className="calendar-title-row"><h2>{session.name}</h2>
             {active?.definitionId === session.id && <span className="calendar-status status-active">En curso</span>}</div>
-            <p>{session.description} {session.provisional && <strong>Sesión provisional.</strong>}</p>
+            <p>{session.description}</p>
             <p>{session.routines.length} rutinas · {count} {count === 1 ? "sesión guardada" : "sesiones guardadas"} esta semana</p>
           </div>
           <button className="calendar-action" type="button" aria-label={`Abrir sesión: ${session.name}`} onClick={() => onOpen(session.id)}>

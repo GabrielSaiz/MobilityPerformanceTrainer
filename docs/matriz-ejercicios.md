@@ -1,10 +1,10 @@
 # Matriz de ejercicios, bloques y sesiones
 
-Esta matriz refleja las definiciones actuales de la aplicación. La Sesión 1 es la sesión completa; las sesiones 2, 3 y 4 son ejemplos provisionales. Todas las sesiones incluyen Activación general y Movilidad torácica y escapular. La Sesión 2 añade Fuerza y estabilidad de cadera; la Sesión 3 añade Movilidad de cadera en posiciones profundas en lugar de sus antiguas rutinas de cadera, lumbar y cadena posterior; la Sesión 4 añade Fuerza y control de cadera con banda. Las marcas indican inclusión, no el orden de ejecución.
+Esta matriz refleja las definiciones actuales de la aplicación. Todas las sesiones incluyen Activación general y Movilidad torácica y escapular. La Sesión 2 añade Fuerza y estabilidad de cadera; la Sesión 3 añade Movilidad de cadera en posiciones profundas en lugar de sus antiguas rutinas de cadera, lumbar y cadena posterior; la Sesión 4 añade Fuerza y control de cadera con banda. Las marcas indican inclusión, no el orden de ejecución.
 
 De los 22 ejercicios incorporados recientemente, 17 ya están asignados a las nuevas rutinas y los otros cinco siguen sin asignar. Algunas fichas describen movimientos similares a ejercicios existentes, pero se mantienen por separado.
 
-| Ejercicio | Descripción breve | Bloque | Sesión 1 | Sesión 2 (provisional) | Sesión 3 (provisional) | Sesión 4 (provisional) |
+| Ejercicio | Descripción breve | Bloque | Sesión 1 | Sesión 2 | Sesión 3 | Sesión 4 |
 |---|---|---|:---:|:---:|:---:|:---:|
 | Respiración diafragmática | Respiración tranquila con expansión de las costillas bajas. | Activación general | ✓ | ✓ | ✓ | ✓ |
 | Basculaciones pélvicas tumbado | Pequeños cambios de inclinación de la pelvis con el tronco apoyado. | Activación general | ✓ | ✓ | ✓ | ✓ |

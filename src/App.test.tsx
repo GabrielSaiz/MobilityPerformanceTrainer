@@ -44,19 +44,42 @@ describe("mobility sessions", () => {
     expect(hipStrengthRoutine).toHaveTextContent("Dead bug");
   });
 
-  it("opens a provisional session from the weekly plan and restores its history", () => {
+  it("opens a session from the weekly plan and restores its history without provisional labels", () => {
     const app = render(<App />);
     fireEvent.click(screen.getAllByRole("button", { name: "Semana" })[0]);
+    expect(screen.queryByText(/provisional/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Abrir sesión: Sesión 2" }));
-    expect(screen.getByText(/sesión provisional/i)).toBeVisible();
+    expect(screen.queryByText(/provisional/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Empezar sesión" }));
+    expect(screen.queryByText(/provisional/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Empezar rutina" }));
     fireEvent.click(screen.getByRole("button", { name: "Finalizar sesión completa" }));
     app.unmount();
     render(<App />);
     fireEvent.click(screen.getAllByRole("button", { name: "Historial" })[0]);
     expect(screen.getByRole("heading", { name: "Sesión 2" })).toBeVisible();
-    expect(screen.getByText(/sesión provisional/i)).toBeVisible();
+    expect(screen.queryByText(/provisional/i)).not.toBeInTheDocument();
+  });
+
+  it("shows deduplicated equipment for each selected session", () => {
+    render(<App />);
+    fireEvent.click(screen.getAllByRole("button", { name: "Entrenar" })[0]);
+    const equipment = () => screen.getByRole("list", { name: "Material necesario" });
+    expect(equipment()).toHaveTextContent("Pared");
+    expect(equipment()).toHaveTextContent("Toalla");
+    expect(equipment()).not.toHaveTextContent("Minibanda");
+    fireEvent.click(screen.getByRole("button", { name: /Sesión 2/ }));
+    expect(equipment()).toHaveTextContent("Esterilla");
+    expect(equipment()).toHaveTextContent("Silla estable");
+    expect(within(equipment()).getAllByText("Esterilla")).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: /Sesión 3/ }));
+    expect(equipment()).not.toHaveTextContent("Esterilla");
+    fireEvent.click(screen.getByRole("button", { name: /Sesión 4/ }));
+    for (const item of ["Minibanda elástica", "Banda elástica", "Silla estable", "Esterilla", "Anclaje seguro"]) {
+      expect(within(equipment()).getByText(item)).toBeVisible();
+    }
+    expect(within(equipment()).getAllByText("Banda elástica")).toHaveLength(1);
+    expect(within(equipment()).getByText("Apoyo opcional")).toBeVisible();
   });
 
   it("shows each exercise's sessions and filters the catalog without accents", () => {
@@ -67,6 +90,7 @@ describe("mobility sessions", () => {
     expect(within(card).getByText(/Sesión 1/)).toHaveTextContent("Sesión 2");
     expect(within(card).getByText(/Sesión 1/)).toHaveTextContent("Sesión 3");
     expect(within(card).getByText(/Sesión 1/)).toHaveTextContent("Sesión 4");
+    expect(within(card).queryByText(/provisional/i)).not.toBeInTheDocument();
   });
 
   it("shows new exercise details and the proposed dose without assigning a session", () => {
@@ -92,7 +116,7 @@ describe("mobility sessions", () => {
     expect(screen.getByRole("button", { name: "Finalizar sesión completa" })).toBeVisible();
   });
 
-  it("restores a provisional session and its routine progress after a reload", () => {
+  it("restores a session and its routine progress after a reload", () => {
     const app = render(<App />);
     fireEvent.click(screen.getAllByRole("button", { name: "Entrenar" })[0]);
     fireEvent.click(screen.getByRole("button", { name: /Sesión 3/ }));
@@ -102,7 +126,7 @@ describe("mobility sessions", () => {
     app.unmount();
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: /Continuar sesión/ }));
-    expect(screen.getByText(/sesión provisional/i)).toBeVisible();
+    expect(screen.queryByText(/provisional/i)).not.toBeInTheDocument();
     expect(screen.getByRole("timer", { name: "Tiempo de rutina" })).toHaveTextContent("00:07");
   });
 
